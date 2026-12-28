@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Teide Ultra Week - proyecto REK" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata><name>Teide Ultra Week - 10K Descubrimiento</name><desc>Recorrido del proyecto escolar Teide Ultra Week (REK). Trazado orientativo sobre lugares reales de Tenerife, sujeto a ajustes. Salida: Los Cristianos. Llegada: Los Cristianos.</desc></metadata>
+  <wpt lat="28.052300" lon="-16.717400"><ele>15</ele><name>Los Cristianos</name></wpt>
+  <wpt lat="28.061500" lon="-16.731500"><ele>20</ele><name>Playa de las Americas</name></wpt>
+  <wpt lat="28.088000" lon="-16.739000"><ele>35</ele><name>Fanabe, Costa Adeje</name></wpt>
+  <wpt lat="28.082000" lon="-16.724000"><ele>90</ele><name>Interior de Costa Adeje</name></wpt>
+  <wpt lat="28.068000" lon="-16.720000"><ele>55</ele><name>Las Americas interior</name></wpt>
+  <wpt lat="28.052300" lon="-16.717400"><ele>15</ele><name>Los Cristianos</name></wpt>
+  <trk><name>Teide Ultra Week - 10K Descubrimiento</name><desc>Recorrido del proyecto escolar Teide Ultra Week (REK). Trazado orientativo sobre lugares reales de Tenerife, sujeto a ajustes. Salida: Los Cristianos. Llegada: Los Cristianos.</desc><trkseg>
+    <trkpt lat="28.052300" lon="-16.717400"><ele>15</ele></trkpt>
+    <trkpt lat="28.053005" lon="-16.718792"><ele>24</ele></trkpt>
+    <trkpt lat="28.053557" lon="-16.720312"><ele>30</ele></trkpt>
+    <trkpt lat="28.054206" lon="-16.721751"><ele>31</ele></trkpt>
+    <trkpt lat="28.055152" lon="-16.722941"><ele>27</ele></trkpt>
+    <trkpt lat="28.056388" lon="-16.723888"><ele>19</ele></trkpt>
+    <trkpt lat="28.057701" lon="-16.724770"><ele>11</ele></trkpt>
+    <trkpt lat="28.058820" lon="-16.725816"><ele>5</ele></trkpt>
+    <trkpt lat="28.059607" lon="-16.727138"><ele>4</ele></trkpt>
+    <trkpt lat="28.060157" lon="-16.728660"><ele>8</ele></trkpt>
+    <trkpt lat="28.060717" lon="-16.730174"><ele>16</ele></trkpt>
+    <trkpt lat="28.061500" lon="-16.731500"><ele>25</ele></trkpt>
+    <trkpt lat="28.062793" lon="-16.732019"><ele>33</ele></trkpt>
+    <trkpt lat="28.064073" lon="-16.732597"><ele>36</ele></trkpt>
+    <trkpt lat="28.065380" lon="-16.733056"><ele>35</ele></trkpt>
+    <trkpt lat="28.066741" lon="-16.733267"><ele>29</ele></trkpt>
+    <trkpt lat="28.068155" lon="-16.733240"><ele>21</ele></trkpt>
+    <trkpt lat="28.069588" lon="-16.733124"><ele>14</ele></trkpt>
+    <trkpt lat="28.070990" lon="-16.733148"><ele>11</ele></trkpt>
+    <trkpt lat="28.072320" lon="-16.733500"><ele>12</ele></trkpt>
+    <trkpt lat="28.073567" lon="-16.734229"><ele>18</ele></trkpt>
+    <trkpt lat="28.074758" lon="-16.735213"><ele>27</ele></trkpt>
+    <trkpt lat="28.075946" lon="-16.736210"><ele>36</ele></trkpt>
+    <trkpt lat="28.077186" lon="-16.736973"><ele>43</ele></trkpt>
+    <trkpt lat="28.078507" lon="-16.737364"><ele>45</ele></trkpt>
+    <trkpt lat="28.079903" lon="-16.737418"><ele>42</ele></trkpt>
+    <trkpt lat="28.081334" lon="-16.737311"><ele>35</ele></trkpt>
+    <trkpt lat="28.082750" lon="-16.737273"><ele>27</ele></trkpt>
+    <trkpt lat="28.084116" lon="-16.737463"><ele>21</ele></trkpt>
+    <trkpt lat="28.085427" lon="-16.737903"><ele>19</ele></trkpt>
+    <trkpt lat="28.086708" lon="-16.738474"><ele>21</ele></trkpt>
+    <trkpt lat="28.088000" lon="-16.739000"><ele>29</ele></trkpt>
+    <trkpt lat="28.087453" lon="-16.737473"><ele>43</ele></trkpt>
+    <trkpt lat="28.087197" lon="-16.735796"><ele>57</ele></trkpt>
+    <trkpt lat="28.086947" lon="-16.734116"><ele>66</ele></trkpt>
+    <trkpt lat="28.086382" lon="-16.732598"><ele>70</ele></trkpt>
+    <trkpt lat="28.085410" lon="-16.731289"><ele>69</ele></trkpt>
+    <trkpt lat="28.084251" lon="-16.730077"><ele>65</ele></trkpt>
+    <trkpt lat="28.083262" lon="-16.728776"><ele>63</ele></trkpt>
+    <trkpt lat="28.082659" lon="-16.727278"><ele>64</ele></trkpt>
+    <trkpt lat="28.082344" lon="-16.725632"><ele>71</ele></trkpt>
+    <trkpt lat="28.082000" lon="-16.724000"><ele>83</ele></trkpt>
+    <trkpt lat="28.080611" lon="-16.723548"><ele>89</ele></trkpt>
+    <trkpt lat="28.079302" lon="-16.722740"><ele>93</ele></trkpt>
+    <trkpt lat="28.077999" lon="-16.721905"><ele>94</ele></trkpt>
+    <trkpt lat="28.076615" lon="-16.721434"><ele>90</ele></trkpt>
+    <trkpt lat="28.075122" lon="-16.721454"><ele>80</ele></trkpt>
+    <trkpt lat="28.073573" lon="-16.721721"><ele>67</ele></trkpt>
+    <trkpt lat="28.072064" lon="-16.721810"><ele>55</ele></trkpt>
+    <trkpt lat="28.070656" lon="-16.721446"><ele>47</ele></trkpt>
+    <trkpt lat="28.069329" lon="-16.720719"><ele>45</ele></trkpt>
+    <trkpt lat="28.068000" lon="-16.720000"><ele>47</ele></trkpt>
+    <trkpt lat="28.066576" lon="-16.719739"><ele>53</ele></trkpt>
+    <trkpt lat="28.065197" lon="-16.719129"><ele>57</ele></trkpt>
+    <trkpt lat="28.063826" lon="-16.718452"><ele>59</ele></trkpt>
+    <trkpt lat="28.062416" lon="-16.718081"><ele>54</ele></trkpt>
+    <trkpt lat="28.060944" lon="-16.718194"><ele>45</ele></trkpt>
+    <trkpt lat="28.059431" lon="-16.718626"><ele>33</ele></trkpt>
+    <trkpt lat="28.057927" lon="-16.718984"><ele>20</ele></trkpt>
+    <trkpt lat="28.056475" lon="-16.718939"><ele>12</ele></trkpt>
+    <trkpt lat="28.055079" lon="-16.718459"><ele>8</ele></trkpt>
+    <trkpt lat="28.053703" lon="-16.717824"><ele>10</ele></trkpt>
+    <trkpt lat="28.052300" lon="-16.717400"><ele>15</ele></trkpt>
+  </trkseg></trk>
+</gpx>

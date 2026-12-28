@@ -1,0 +1,1 @@
+{"dependencies":{"next":"^15.5.0","react":"^19.1.0","react-dom":"^19.1.0"},"description":"Teide Ultra Week — site de l'événement trail fictif à Arona, Tenerife (projet REK). Version Next.js.","engines":{"node":">=18.18"},"name":"teide-ultra-week","private":true,"scripts":{"build":"next build","dev":"next dev","start":"next start"},"version":"1.0.0"}
