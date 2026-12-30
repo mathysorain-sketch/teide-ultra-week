@@ -105,6 +105,11 @@ const eventJsonLd = {
     name: "Tenerife Trail Events S.L.",
     url: SITE_URL,
   },
+  performer: {
+    "@type": "Organization",
+    name: "Tenerife Trail Events S.L.",
+    url: SITE_URL,
+  },
   offers: [
     { name: "Mini carrera infantil (4–12 años)", price: "5" },
     { name: "10 km", price: "18" },
@@ -118,6 +123,7 @@ const eventJsonLd = {
     price: offer.price,
     priceCurrency: "EUR",
     availability: "https://schema.org/InStock",
+    validFrom: "2026-12-28",
     url: `${SITE_URL}/#inscripcion`,
   })),
 };
@@ -141,3 +147,4 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
+
