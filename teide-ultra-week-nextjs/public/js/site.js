@@ -2205,11 +2205,35 @@ function dialOptions(isos){
 }
 function renderDialSelect(id,iso){
   var s=t(), sel=$(id);
+  sel.setAttribute("aria-label",s.form.countryCode);
+  if(!sel.dataset.populated){
+    // Au départ, seule l'option du pays choisi existe : la liste des
+    // 250 pays n'est construite qu'au premier clic/focus sur le champ.
+    // Le DOM initial passe ainsi de ~2 600 à ~1 600 éléments.
+    sel.innerHTML=dialOptions([iso]);
+    sel.selectedIndex=0;
+    if(!sel.dataset.lazyBound){
+      sel.dataset.lazyBound="1";
+      var populate=function(){
+        if(sel.dataset.populated)return;
+        var cur=sel.querySelector("option:checked");
+        renderDialSelectFull(id,cur?cur.getAttribute("data-iso"):iso);
+      };
+      sel.addEventListener("focus",populate);
+      sel.addEventListener("pointerdown",populate);
+    }
+    return;
+  }
+  renderDialSelectFull(id,iso);
+}
+function renderDialSelectFull(id,iso){
+  var s=t(), sel=$(id);
   var rest=Object.keys(DIAL_CODES).filter(function(c){return FREQUENT_COUNTRIES.indexOf(c)<0;});
   var names={}; rest.forEach(function(c){names[c]=countryName(c);});
   rest.sort(function(a,b){return names[a].localeCompare(names[b],LOCALES[lang]);});
   sel.innerHTML='<optgroup label="'+esc(s.form.frequentCountries)+'">'+dialOptions(FREQUENT_COUNTRIES)+"</optgroup>"+
     '<optgroup label="'+esc(s.form.allCountries)+'">'+dialOptions(rest)+"</optgroup>";
+  sel.dataset.populated="1";
   sel.setAttribute("aria-label",s.form.countryCode);
   var opt=sel.querySelector('option[data-iso="'+iso+'"]');
   if(opt)opt.selected=true;
@@ -2368,7 +2392,7 @@ function renderRaces(){
     '<span class="km">170<small> km</small></span><h3>'+esc(s.races.ultraName)+"</h3><p>"+esc(s.races.ultraText)+"</p>"+
     '<span class="race-price"><b>'+esc(fmtRacePrice("170"))+"</b><span>"+esc(s.races.payShort)+"</span></span>"+
     '<span class="when">'+esc(s.races.ultraWhen)+"<span>"+esc(s.races.ultraMax)+"</span></span></span>"+
-    '<img src="/images/image-10.jpg" alt="'+esc(s.races.ultraAlt)+'" /></button>';
+    '<img src="/images/image-10.webp" width="900" height="587" loading="lazy" decoding="async" alt="'+esc(s.races.ultraAlt)+'" /></button>';
   html+=CARD_ORDER.map(function(km){
     var c=s.races.cards[km];
     return '<button class="race" type="button" data-race="'+km+'" aria-pressed="'+(race===km)+'">'+
@@ -2461,7 +2485,7 @@ function renderInfo(){
 
 /* Live: datos de demostración — líderes con los nombres dados por Mathys (Sarai, Alba, David, Claudia, Celia, Miguel, Tanausu, Dominico, Andres, Carmelo, Javi, Pedro, Nieves, Thomas y Mathys) y corredores internacionales ficticios detrás; tiempos inventados */
 var LIVE_ORDER=["170","100","50","21","10"];
-/* Recorridos proyectados sobre la imagen satelital real de Tenerife (/images/image-11.jpg, viewBox 800x661) */
+/* Recorridos proyectados sobre la imagen satelital real de Tenerife (/images/image-11.webp, viewBox 800x661) */
 var LIVE_PATHS={
   "170":"M692.7,41.4 C684.5,43.1 657.8,46.3 643.6,51.8 C629.4,57.3 615.3,62.0 607.3,74.6 C599.3,87.2 612.3,117.5 595.5,127.3 C578.7,137.1 527.0,127.5 506.4,133.6 C485.8,139.7 488.5,147.9 471.8,163.6 C455.1,179.3 424.7,208.4 406.4,227.7 C388.1,247.0 375.3,263.8 361.8,279.3 C348.3,294.8 335.1,307.3 325.5,320.7 C315.9,334.1 307.1,346.8 304.5,359.9 C301.9,373.0 310.8,386.4 310.0,399.1 C309.2,411.8 301.2,425.0 300.0,436.3 C298.8,447.6 297.4,458.6 302.7,467.2 C308.0,475.8 322.7,481.4 331.8,487.9 C340.9,494.4 352.8,496.8 357.3,506.4 C361.9,516.0 367.4,535.3 359.1,545.6 C350.8,555.9 323.5,563.7 307.3,568.3 C291.1,572.9 274.8,572.0 261.8,573.4 C248.8,574.8 234.6,576.0 229.1,576.5",
   "100":"M595.5,127.3 C579.9,133.3 532.6,148.2 501.8,163.6 C471.0,178.9 434.2,200.1 410.9,219.4 C387.6,238.7 376.0,262.4 361.8,279.3 C347.6,296.2 335.1,307.3 325.5,320.7 C315.9,334.1 307.1,346.8 304.5,359.9 C301.9,373.0 310.8,386.4 310.0,399.1 C309.2,411.8 301.2,425.0 300.0,436.3 C298.8,447.6 306.0,456.9 302.7,467.2 C299.4,477.5 286.7,487.9 280.0,498.2 C273.3,508.5 269.1,519.5 262.7,529.1 C256.3,538.7 247.4,548.0 241.8,555.9 C236.2,563.8 231.2,573.1 229.1,576.5",
@@ -2571,7 +2595,7 @@ function renderLive(){
   }).join("");
   $("live-map").innerHTML=
     '<svg viewBox="0 0 800 661" role="img" aria-label="'+esc(s.live.mapTitle+" · "+liveDist+" km")+'">'+
-    '<image href="/images/image-11.jpg" x="0" y="0" width="800" height="661" preserveAspectRatio="none"/>'+
+    '<image href="/images/image-11.webp" x="0" y="0" width="800" height="661" preserveAspectRatio="none"/>'+
     '<rect x="0" y="0" width="800" height="661" fill="rgba(10,15,13,.14)"/>'+
     others+'<path class="route-case" d="'+LIVE_PATHS[liveDist]+'"/><path class="route-sel" id="live-route" d="'+LIVE_PATHS[liveDist]+'"/>'+cpDots+leaders+
     '<text class="place" x="724" y="26" text-anchor="middle">Anaga</text>'+
@@ -2591,12 +2615,15 @@ function renderLive(){
     "</svg>";
   var routeEl=$("live-route");
   if(routeEl&&routeEl.getTotalLength){
-    var len=routeEl.getTotalLength();
-    Array.prototype.forEach.call($("live-map").querySelectorAll("[data-frac]"),function(el){
-      var pt=routeEl.getPointAtLength(len*parseFloat(el.getAttribute("data-frac")));
-      if(el.tagName.toLowerCase()==="circle"){el.setAttribute("cx",pt.x);el.setAttribute("cy",pt.y);}
-      else{el.setAttribute("x",pt.x);el.setAttribute("y",pt.y+1);}
-    });
+    var placeLeaders=function(){
+      var len=routeEl.getTotalLength();
+      Array.prototype.forEach.call($("live-map").querySelectorAll("[data-frac]"),function(el){
+        var pt=routeEl.getPointAtLength(len*parseFloat(el.getAttribute("data-frac")));
+        if(el.tagName.toLowerCase()==="circle"){el.setAttribute("cx",pt.x);el.setAttribute("cy",pt.y);}
+        else{el.setAttribute("x",pt.x);el.setAttribute("y",pt.y+1);}
+      });
+    };
+    if(window.requestAnimationFrame)requestAnimationFrame(placeLeaders);else placeLeaders();
   }
   $("live-legend").innerHTML=data.runners.slice(0,3).map(function(r,i){
     return '<li><span class="dot" style="background:'+LEADER_COLORS[i]+'">'+(i+1)+'</span>'+esc(r[1])+' <span class="bib">'+esc(r[6]||"")+' · #'+r[0]+" · "+liveDist+" km</span></li>";
@@ -2643,7 +2670,7 @@ $("live-results").addEventListener("click",function(ev){
   $("live-standings").scrollIntoView({behavior:"smooth",block:"center"});
 });
 
-function renderAll(){renderLangSwitch();renderStatic();renderRaces();renderRoutes();renderProgram();renderLive();renderPaths();renderInfo();renderShop();}
+function renderAll(){renderLangSwitch();renderStatic();renderRaces();renderRoutes();renderProgram();if(!$("view-live").hidden||location.hash==="#live")renderLive();renderPaths();renderInfo();if(!$("view-shop").hidden||location.hash==="#tienda")renderShop();}
 function setLang(l){lang=l;try{window.localStorage.setItem("teide-ultra-week-lang",l);}catch(e){}clearErrors();clearVolErrors();clearShopErrors();renderAll();}
 
 function goToForm(key){
@@ -2943,18 +2970,18 @@ $("vol-form").addEventListener("submit",function(ev){
 /* Tienda supporter */
 var SHOP_SIZES=["XS","S","M","L","XL","XXL"];
 var SHOP_PRODUCTS=[
-  {key:"hoodie",price:39,img:"/images/image-12.webp",sizes:SHOP_SIZES},
-  {key:"tee",price:25,img:"/images/image-13.webp",sizes:SHOP_SIZES},
-  {key:"cap",price:20,img:"/images/image-14.webp",sizes:null},
-  {key:"buff",price:12,img:"/images/image-15.webp",sizes:null},
-  {key:"bag",price:15,img:"/images/image-16.webp",sizes:null},
-  {key:"bottle",price:14,img:"/images/image-17.webp",sizes:null},
-  {key:"socks",price:12,img:"/images/image-18.webp",sizes:["S","M","L"]},
-  {key:"mug",price:12,img:"/images/image-19.webp",sizes:null},
-  {key:"poster",price:10,img:"/images/image-20.webp",sizes:null},
-  {key:"belt",price:10,img:"/images/image-21.webp",sizes:null},
-  {key:"towel",price:15,img:"/images/image-22.webp",sizes:null},
-  {key:"magnet",price:5,img:"/images/image-23.webp",sizes:null}
+  {key:"hoodie",w:640,h:800,price:39,img:"/images/image-12.webp",sizes:SHOP_SIZES},
+  {key:"tee",w:640,h:800,price:25,img:"/images/image-13.webp",sizes:SHOP_SIZES},
+  {key:"cap",w:640,h:640,price:20,img:"/images/image-14.webp",sizes:null},
+  {key:"buff",w:640,h:800,price:12,img:"/images/image-15.webp",sizes:null},
+  {key:"bag",w:640,h:640,price:15,img:"/images/image-16.webp",sizes:null},
+  {key:"bottle",w:720,h:900,price:14,img:"/images/image-17.webp",sizes:null},
+  {key:"socks",w:720,h:900,price:12,img:"/images/image-18.webp",sizes:["S","M","L"]},
+  {key:"mug",w:720,h:900,price:12,img:"/images/image-19.webp",sizes:null},
+  {key:"poster",w:720,h:900,price:10,img:"/images/image-20.webp",sizes:null},
+  {key:"belt",w:800,h:600,price:10,img:"/images/image-21.webp",sizes:null},
+  {key:"towel",w:720,h:900,price:15,img:"/images/image-22.webp",sizes:null},
+  {key:"magnet",w:720,h:900,price:5,img:"/images/image-23.webp",sizes:null}
 ];
 var SHOP_PACKS=[
   {key:"pack-trail",price:35,was:41,items:["bag","bottle","buff"],sizedItem:null},
@@ -3014,7 +3041,7 @@ function renderShop(){
   var s=t();
   $("shop-grid").innerHTML=SHOP_PRODUCTS.map(function(p,i){
     var info=s.shop.products[i];
-    return '<article class="product"><img src="'+p.img+'" alt="'+esc(info[2])+'" loading="lazy" width="800" height="1000" />'+
+    return '<article class="product"><img src="'+p.img+'" alt="'+esc(info[2])+'" loading="lazy" decoding="async" width="'+p.w+'" height="'+p.h+'" />'+
       '<div class="p-body"><div class="p-top"><h3>'+esc(info[0])+'</h3><span class="p-price">'+fmtPrice(p.price)+"</span></div>"+
       '<p class="p-desc">'+esc(info[1])+"</p>"+sizeHtml(s,p,info[0])+actionsHtml(s,p,info[0])+
       "</div></article>";
@@ -3023,7 +3050,7 @@ function renderShop(){
     var info=s.shop.packs[i];
     var thumbs=pack.items.map(function(k){
       var prod=shopProduct(k), pi=SHOP_PRODUCTS.indexOf(prod);
-      return '<img src="'+prod.img+'" alt="'+esc(s.shop.products[pi][2])+'" loading="lazy" width="400" height="400" />';
+      return '<img src="'+prod.img+'" alt="'+esc(s.shop.products[pi][2])+'" loading="lazy" decoding="async" width="'+prod.w+'" height="'+prod.h+'" />';
     }).join("");
     var contents='<ul class="pack-contents">'+pack.items.map(function(k){
       var prod=shopProduct(k);
@@ -3240,6 +3267,7 @@ function applyRoute(fromHashChange){
   if(shop||live){
     window.scrollTo(0,0);
     if(live)renderLive();
+    if(shop)renderShop();
     if(fromHashChange)$(shop?"shop-h":"live-h").focus({preventScroll:true});
   }else if(fromHashChange&&location.hash.length>1){
     var el=null;
