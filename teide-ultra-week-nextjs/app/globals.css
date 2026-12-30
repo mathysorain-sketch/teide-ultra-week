@@ -416,7 +416,8 @@ form.reg legend{font-family:var(--font-barlow-condensed),"Barlow Condensed",sans
 .shop-badges li{border:1.5px solid #d8c9a6;background:#fffdf6;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
 .size-guide-btn{margin-top:18px;min-height:44px;padding:9px 20px;border:2px solid #171a16;border-radius:999px;background:transparent;color:#171a16;font:inherit;font-weight:700;cursor:pointer}
 .size-guide-btn:hover{background:#171a16;color:var(--sand)}
-.size-guide-link{margin-left:12px;padding:4px 2px;border:0;background:transparent;color:var(--lava-text);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.size-guide-link{margin-left:12px;padding:4px 2px;border:0;background:transparent;color:var(--lava2);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.size-guide-link:hover{color:var(--gold)}
 .size-guide-btn:focus-visible,.size-guide-link:focus-visible,.sg-close:focus-visible{outline:2px solid var(--lava2);outline-offset:2px}
 dialog#size-guide{border:2px solid #ddd2b8;border-radius:22px;padding:0;width:min(640px,94vw);max-height:88svh;background:#fffdf6;color:#171a16}
 .sg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
