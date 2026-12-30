@@ -16,14 +16,14 @@ import SizeGuideDialog from "@/components/sections/SizeGuideDialog";
 export default function HomePage() {
   return (
     <>
-      <div className="view" id="view-main">
+      <main className="view" id="view-main">
         <NavigationHero />
         <RacesRoutesProgramme />
         <VillageParticipateTshirts />
         <RegistrationForm />
         <VolunteerForm />
         <InfoFaqFooter />
-      </div>
+      </main>
 
       <ShopView />
       <LiveView />

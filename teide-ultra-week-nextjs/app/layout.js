@@ -1,4 +1,24 @@
 import "./globals.css";
+import { Barlow, Barlow_Condensed } from "next/font/google";
+
+// Polices hébergées par le site lui-même (next/font) : plus de requête
+// bloquante vers Google Fonts, fichiers servis depuis notre domaine,
+// avec police de secours ajustée pour éviter les sauts de mise en page.
+// Pas de preload des 7 graisses : elles concurrenceraient l'image hero.
+const barlow = Barlow({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  preload: false,
+  variable: "--font-barlow",
+});
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+  preload: false,
+  variable: "--font-barlow-condensed",
+});
 
 // ---------------------------------------------------------------------------
 // Référencement (SEO) — tout est gratuit, c'est juste du code dans le site.
@@ -122,21 +142,25 @@ const eventJsonLd = {
     name: `Inscripción ${offer.name}`,
     price: offer.price,
     priceCurrency: "EUR",
-    availability: "https://schema.org/InStock",
     validFrom: "2026-12-28",
+    availability: "https://schema.org/InStock",
     url: `${SITE_URL}/#inscripcion`,
   })),
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es">
+    <html lang="es" className={`${barlow.variable} ${barlowCondensed.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Image principale (hero) préchargée en priorité, dans la taille
+            adaptée à l'écran : c'est elle qui décide de la vitesse perçue. */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
+          rel="preload"
+          as="image"
+          href="/images/image-01-768.webp"
+          imageSrcSet="/images/image-01-768.webp 768w, /images/image-01-1280.webp 1280w, /images/image-01.webp 1672w"
+          imageSizes="100vw"
+          fetchPriority="high"
         />
         <script
           type="application/ld+json"
@@ -147,4 +171,3 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
-
